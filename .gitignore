@@ -1,0 +1,13 @@
+# 运行产物与中间数据（可由 pipeline 重新生成）
+/data/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
