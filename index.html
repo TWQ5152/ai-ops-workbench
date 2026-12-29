@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单均监控工作台 · 脱敏演示（Demo）</title>
+<meta name="description" content="本地优先的区域单均监控工作台演示：Excel 自动入库、预期单均、红黄分级、缺口测算、一键播报。">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <h1>单均监控工作台</h1>
+    <span class="sub">重点站单均预期 · 异常识别 · 播报生成</span>
+  </div>
+  <div class="top-right">
+    <span class="demo-pill">DEMO · MOCK DATA</span>
+    <span class="asof" id="asof"></span>
+  </div>
+</header>
+
+<div class="notice" id="notice"></div>
+
+<main>
+  <section class="kpis" id="kpis"></section>
+
+  <nav class="viewtabs">
+    <button data-view="stations" class="on">站点明细</button>
+    <button data-view="owners">商务播报</button>
+  </nav>
+
+  <section id="viewStations">
+    <div class="toolbar">
+      <div class="chips" id="tierChips"></div>
+      <input id="q" type="search" placeholder="搜索站名 / 商务 / 区域" aria-label="搜索站点">
+      <select id="ownerSel" aria-label="按商务筛选"></select>
+      <select id="sortSel" aria-label="排序方式">
+        <option value="gap">排序：缺口优先</option>
+        <option value="dev">排序：偏差率最低</option>
+        <option value="impact">排序：月影响最差</option>
+        <option value="name">排序：站名</option>
+      </select>
+    </div>
+
+    <div class="grid">
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>站点</th>
+              <th class="hide-sm">区域</th>
+              <th>商务</th>
+              <th class="r">本月单均</th>
+              <th class="r">预期</th>
+              <th class="r">偏差率</th>
+              <th class="r">价差Δ</th>
+              <th class="r">缺口</th>
+              <th class="r">等级</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div class="more" id="more"></div>
+      </div>
+
+      <aside class="detail" id="detail" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section id="viewOwners" hidden><div id="owners"></div></section>
+
+  <details class="glossary">
+    <summary>口径与公式（点开）</summary>
+    <ul>
+      <li><b>单均</b> = 毛利 ÷ 订单数（元/单）</li>
+      <li><b>预期单均</b> = 上月单均 + <code>b × (本月价差 − 上月价差)</code>，弹性 b 默认 3.0</li>
+      <li><b>偏差率</b> = (本月单均 − 预期单均) ÷ 预期单均；<code>≤ -15%</code> 红，<code>≤ -8%</code> 黄，<code>&lt; 0</code> 蓝（观察），<code>≥ 0</code> 达标</li>
+      <li><b>月影响</b> = 全月预估毛利 − 上月毛利；全月预估 = 本月已实现 + 日均毛利 × 剩余天数</li>
+      <li><b>责任缺口</b> = min(0, (本月单均 − 预期单均) × 全月预估订单)，只算负向、不与超额站相抵</li>
+      <li><b>价差需提</b> = (预期 − 本月) × (1 − 运营可消化 30%) ÷ b；<code>≤ 0.10</code> 容易、<code>≤ 0.20</code> 可行、<code>&gt; 0.20</code> 偏难</li>
+      <li><b>价差口径</b>：只认 92# + 高德，且本月、上月同为「期间日均」，不拿单日价差比月均</li>
+      <li>本页所有名称、金额、站点均为 mock 生成，仅用于演示产品形态与口径逻辑</li>
+    </ul>
+  </details>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="data/mock-data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
