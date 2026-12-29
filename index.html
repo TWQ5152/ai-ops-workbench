@@ -23,6 +23,24 @@
 <div class="notice" id="notice"></div>
 
 <main>
+  <details class="howto" open>
+    <summary>怎么用（三步 · 点开/收起）</summary>
+    <ol class="steps">
+      <li>
+        <b>① 导入数据</b>
+        <span>运营每天从业务系统导出 3 张 Excel（销量 / 毛利 / 价差），放进约定文件夹；<code>daily-update.vbs</code> 定时任务会在每天早上自动触发。演示环境由 <code>mock/make_mock.py</code> 生成同样格式的样例表。</span>
+      </li>
+      <li>
+        <b>② 运行管道</b>
+        <span>一条命令 <code>python pipeline/run_daily.py</code>：自动识别表格式 → 清洗合并 → 按口径计算预期单均与责任缺口 → 红黄蓝分级 → 按商务聚合 → 产出 JSON 数据包与静态面板，全程约 1 分钟、可重复执行。</span>
+      </li>
+      <li>
+        <b>③ 查看与分发</b>
+        <span>双击打开本页面（无后端、免安装）：在「站点明细」按红黄绿筛选、点行看 14 天趋势与建议动作；切到「商务播报」按人生成待办文案，一键复制发钉钉群。手机浏览器打开同一页面即可查看。</span>
+      </li>
+    </ol>
+  </details>
+
   <section class="kpis" id="kpis"></section>
 
   <nav class="viewtabs">
